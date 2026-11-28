@@ -2,17 +2,13 @@
 %global major_package_version 13-1
 
 Name:           cuda
-Version:        13.4.49
+Version:        13.5.0
 Release:        1%{?dist}
 Summary:        NVIDIA Compute Unified Device Architecture Toolkit
 Epoch:          1
 License:        CUDA Toolkit
 URL:            https://developer.nvidia.com/cuda-zone
 ExclusiveArch:  x86_64 aarch64
-
-# Nvidia really provides the same package for ppc64le, aarch64 and x86_64 but
-# it's really the same package.
-Source0:        https://developer.download.nvidia.com/compute/cuda/redist/cuda_documentation/linux-x86_64/cuda_documentation-linux-x86_64-%{version}-archive.tar.xz
 
 Source21:       cuda.pc
 
@@ -107,12 +103,6 @@ Provides:       %{name}-toolkit-%{major_package_version} = %{?epoch:%{epoch}:}%{
 %description devel
 This package provides the development files of the %{name} package.
 
-%prep
-%setup -q -n cuda_documentation-linux-x86_64-%{version}-archive
-
-%build
-# Nothing to build
-
 %install
 mkdir -p %{buildroot}%{_libdir}/pkgconfig/
 
@@ -126,8 +116,7 @@ sed -i \
     %{buildroot}%{_libdir}/pkgconfig/*.pc
 
 %files
-%license LICENSE
-%doc CUDA_Toolkit_Release_Notes.txt DOCS EULA.txt README tools
+# Empty metapackage
 
 %files cli-tools
 # Empty metapackage
@@ -142,6 +131,11 @@ sed -i \
 %{_libdir}/pkgconfig/cuda.pc
 
 %changelog
+* Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:13.5.0-1
+- Update to 13.5.0.
+- Documentation is no longer available, convert to a metapackage versioned as
+  the CUDA release.
+
 * Tue Sep 29 2026 Simone Caronni <negativo17@gmail.com> - 1:13.4.49-1
 - Update to 13.4.49.
 
