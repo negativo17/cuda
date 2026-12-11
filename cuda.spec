@@ -2,8 +2,8 @@
 %global major_package_version 13-1
 
 Name:           cuda
-Version:        13.5.0
-Release:        2%{?dist}
+Version:        13.5.1
+Release:        1%{?dist}
 Summary:        NVIDIA Compute Unified Device Architecture Toolkit
 Epoch:          1
 License:        CUDA Toolkit
@@ -130,6 +130,9 @@ sed -i \
 %{_libdir}/pkgconfig/cuda.pc
 
 %changelog
+* Fri Dec 11 2026 Simone Caronni <negativo17@gmail.com> - 1:13.5.1-1
+- Update to 13.5.1.
+
 * Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:13.5.0-2
 - Drop cuda-memcheck dependency, replaced by cuda-sanitizer.
 
